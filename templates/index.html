@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AES Encryption System</title>
+</head>
+<body>
+    <h2>AES Encryption & Decryption System</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        <label>Enter Text:</label><br>
+        <textarea name="text" rows="5" cols="50">{{ text }}</textarea><br><br>
+
+        <label>Load Ciphertext File (.txt):</label><br>
+        <input type="file" name="file"><br><br>
+
+        <label>Secret Key:</label><br>
+        <input type="text" name="key"><br><br>
+
+        <label>Mode:</label><br>
+        <select name="mode">
+            <option value="ECB">ECB</option>
+            <option value="CBC">CBC</option>
+            <option value="CFB">CFB</option>
+        </select><br><br>
+
+        <label>Key Length:</label><br>
+        <select name="key_length">
+            <option value="128">128-bit</option>
+            <option value="192">192-bit</option>
+            <option value="256">256-bit</option>
+        </select><br><br>
+
+        <label>Operation:</label><br>
+        <select name="operation">
+            <option value="Encrypt">Encrypt</option>
+            <option value="Decrypt">Decrypt</option>
+        </select><br><br>
+
+        <button type="submit">Submit</button>
+    </form>
+
+    <h3>Result:</h3>
+    <textarea rows="5" cols="50">{{ result }}</textarea>
+
+    <form method="POST" action="/download">
+        <button type="submit">Download Result</button>
+    </form>
+</body>
+</html>
